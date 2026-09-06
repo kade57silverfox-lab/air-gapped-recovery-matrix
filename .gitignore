@@ -1,0 +1,25 @@
+# Go
+/bin/
+*.test
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+vendor/python-wheels/
+
+# Node / React
+webui/node_modules/
+webui/dist/
+
+# Secrets — NEVER commit real site keys or sealed vaults from real sites
+configs/*.key
+configs/site*.yaml
+*.vault
+!configs/sample-drill-log.jsonl
+
+# Generated PXE menu
+tftproot/pxelinux.cfg/
+
+# OS
+.DS_Store

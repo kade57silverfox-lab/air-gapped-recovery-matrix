@@ -1,0 +1,6 @@
+{"ts":"2026-08-20T14:00:00Z","event":"pxe_boot","host":"wh-a-07","result":"ok"}
+{"ts":"2026-08-20T14:01:41Z","event":"restore","host":"wh-a-07","result":"ok","duration_s":95}
+{"ts":"2026-08-20T14:05:00Z","event":"pxe_boot","host":"wh-a-11","result":"ok"}
+{"ts":"2026-08-20T14:06:10Z","event":"restore","host":"wh-a-11","result":"fail","reason":"vault signature invalid","duration_s":40}
+{"ts":"2026-08-20T14:10:00Z","event":"pxe_boot","host":"wh-a-12","result":"ok"}
+{"ts":"2026-08-20T14:11:30Z","event":"restore","host":"wh-a-12","result":"ok","duration_s":110}

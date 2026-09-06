@@ -1,0 +1,28 @@
+# Sample site configuration for the Air-Gapped Recovery Matrix controller.
+# Copy this file per-site (e.g. configs/warehouse-a.yaml) and adjust.
+
+interface: eth0
+server_ip: 10.0.0.1
+
+dhcp:
+  range_start: 10.0.0.100
+  range_end: 10.0.0.200
+  subnet_mask: 255.255.255.0
+  lease_minutes: 30
+  # router: 10.0.0.1   # omit entirely for a pure air-gap segment with no default route
+
+tftp:
+  root: ./tftproot
+  port: 69
+
+dns_zone:
+  controller.recovery.local: 10.0.0.1
+  repo.recovery.local: 10.0.0.1
+
+pxe:
+  title: "Recovery Matrix"
+  timeout_secs: 10
+  default_entry: 0
+  bootfile_name: pxelinux.0
+
+site_key_path: ./configs/site.key

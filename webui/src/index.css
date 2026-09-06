@@ -1,0 +1,255 @@
+/* ============================================================
+   ARM Recovery Console — design tokens
+   Direction: a physical equipment-rack control panel, not a
+   generic "dark mode SaaS dashboard." Deep slate-black chassis,
+   dual-channel LED status colors (phosphor green / rack amber /
+   warning red), all-monospace type (this literally mirrors the
+   TUI dashboard elsewhere in the project), routed panel labels,
+   and hairline bay dividers like a real rack unit.
+   ============================================================ */
+
+:root {
+  --chassis-bg: #0b0f10;       /* deep slate-black, slight blue-green cast */
+  --panel-bg: #12181a;
+  --panel-bg-raised: #161d1f;
+  --hairline: #26302f;
+  --hairline-bright: #354241;
+
+  --text-primary: #dbe6e2;
+  --text-dim: #6f8280;
+  --text-faint: #465452;
+
+  --led-ok: #4fd68c;
+  --led-ok-dim: #23402f;
+  --led-warn: #e8a33d;
+  --led-warn-dim: #4a3719;
+  --led-fail: #e8544f;
+  --led-fail-dim: #4a2321;
+  --accent: #4fc3d9;
+  --accent-dim: #1d3a40;
+
+  --font-display: 'JetBrains Mono', ui-monospace, monospace;
+  --font-body: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--chassis-bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  background-image:
+    radial-gradient(ellipse at top, rgba(79, 195, 217, 0.04), transparent 60%),
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.012) 0px, rgba(255,255,255,0.012) 1px, transparent 1px, transparent 3px);
+}
+
+::selection {
+  background: var(--accent-dim);
+  color: var(--accent);
+}
+
+.console {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 24px 60px;
+}
+
+/* --- Chassis header: reads like an equipment nameplate --- */
+.nameplate {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hairline-bright);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+}
+
+.nameplate-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.nameplate-title span {
+  color: var(--accent);
+}
+
+.nameplate-sub {
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+}
+
+.clock {
+  font-family: var(--font-display);
+  font-size: 12px;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+/* --- Bays: each service gets a physical-looking panel bay --- */
+.bay-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.bay {
+  position: relative;
+  background: var(--panel-bg);
+  border: 1px solid var(--hairline);
+  border-radius: 3px;
+  padding: 14px 16px 16px;
+}
+
+.bay::before, .bay::after {
+  content: '';
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--hairline-bright);
+  top: 6px;
+}
+.bay::before { left: 6px; }
+.bay::after { right: 6px; }
+
+.bay-label {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+}
+
+.bay-status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.led.ok { background: var(--led-ok); box-shadow: 0 0 6px var(--led-ok); }
+.led.warn { background: var(--led-warn); box-shadow: 0 0 6px var(--led-warn); }
+.led.fail { background: var(--led-fail); box-shadow: 0 0 6px var(--led-fail); }
+.led.off { background: var(--text-faint); }
+
+.bay-status-text {
+  font-weight: 500;
+  font-size: 13px;
+}
+.bay-status-text.ok { color: var(--led-ok); }
+.bay-status-text.warn { color: var(--led-warn); }
+.bay-status-text.fail { color: var(--led-fail); }
+
+.bay-detail {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--text-dim);
+}
+
+/* --- Section headers, routed like panel silkscreen labels --- */
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 26px 0 10px;
+}
+.section-header .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+.section-header .label {
+  font-family: var(--font-display);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+/* --- Lease table --- */
+.lease-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+.lease-table th {
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--hairline);
+}
+.lease-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text-primary);
+}
+.lease-table tr:hover td {
+  background: var(--panel-bg-raised);
+}
+.pxe-pill {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 20px;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  border: 1px solid var(--accent-dim);
+  color: var(--accent);
+}
+.empty-state {
+  padding: 22px 10px;
+  color: var(--text-faint);
+  font-size: 12.5px;
+  text-align: center;
+  border: 1px dashed var(--hairline);
+  border-radius: 3px;
+}
+
+/* --- Footer / offline banner --- */
+.offline-banner {
+  margin-top: 20px;
+  padding: 10px 14px;
+  border: 1px solid var(--led-warn-dim);
+  background: rgba(232, 163, 61, 0.06);
+  color: var(--led-warn);
+  font-size: 12px;
+  border-radius: 3px;
+}
+
+.footer-note {
+  margin-top: 32px;
+  color: var(--text-faint);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  border-top: 1px solid var(--hairline);
+  padding-top: 14px;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.pulse { animation: pulse 1.8s ease-in-out infinite; }
